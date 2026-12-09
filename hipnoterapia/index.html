@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
 <!-- Estilo do quiz, da agenda e dos botões: o mesmo da landing do Instituto Ascendere -->
-<link rel="stylesheet" href="https://institutoascendere.com.br/hipnoterapia_agenda/assets/css/style.css?v=20261209">
+<link rel="stylesheet" href="https://institutoascendere.com.br/hipnoterapia_agenda/assets/css/style.css?v=20261209b">
 
 <script>
 /* =========================================================================
@@ -32,7 +32,38 @@ window.ASCENDERE_CONFIG = {
   confirmUrl: 'https://institutoascendere.com.br/hipnoterapia_agenda/confirmado/',
   privacyUrl: 'https://institutoascendere.com.br/hipnoterapia_agenda/privacidade/',
   metaPixelId: '1166847452364145',
-  gtmId: '', ga4Id: ''
+  gtmId: '', ga4Id: '',
+
+  /* Quiz desta página (versão 2). Os ids das etapas são os nomes das colunas
+     da planilha: tema = área da vida, investimento = orçamento, decisao = o que impediria. */
+  quizVersao: 'v2',
+  quizSteps: [
+    { id: 'contato', type: 'contact', q: 'Para quem vamos reservar a sessão de avaliação?', hint: 'Usamos o seu WhatsApp para confirmar o horário.' },
+    { id: 'tema', type: 'one', q: 'Qual área da sua vida está tirando mais a sua paz hoje?',
+      opts: [['Ansiedade e emoções', 'Mente acelerada, crises, preocupação'], ['Sono e cansaço', 'Insônia, esgotamento'], ['Relacionamentos e família'], ['Trabalho e vida profissional'], ['Medos, fobias ou compulsões']] },
+    { id: 'tempo', type: 'one', q: 'Há quanto tempo você sente que precisa de ajuda profissional para lidar com isso?',
+      opts: [['É algo recente (menos de 1 mês)'], ['Já faz alguns meses'], ['Há mais de 1 ano'], ['Sinto que estou no meu limite agora']] },
+    { id: 'inicio', type: 'one', q: 'Quando você gostaria de começar o tratamento?',
+      opts: [['O quanto antes'], ['Nas próximas semanas'], ['Ainda estou pesquisando']] },
+    { id: 'investimento', type: 'one', q: 'A sessão de avaliação é um presente para nos conhecermos. Caso faça sentido continuar, você tem orçamento para investir no seu tratamento mensalmente?',
+      opts: [['Sim, priorizo minha saúde emocional'], ['Tenho interesse, mas o orçamento é apertado'], ['Não, busco apenas atendimento gratuito ou social']] },
+    { id: 'decisao', type: 'one', q: 'Se você gostar do método do Rogério na sessão de avaliação, o que te impediria de iniciar o tratamento?',
+      opts: [['Nada, eu decido sozinho(a)'], ['Precisaria conversar com meu cônjuge ou família'], ['Apenas a questão financeira'], ['Não pretendo continuar, quero apenas a sessão gratuita']] }
+  ],
+  pontuacao: {
+    pontos: {
+      tempo: { 'É algo recente (menos de 1 mês)': 0, 'Já faz alguns meses': 1, 'Há mais de 1 ano': 2, 'Sinto que estou no meu limite agora': 3 },
+      inicio: { 'O quanto antes': 2, 'Nas próximas semanas': 1, 'Ainda estou pesquisando': 0 },
+      investimento: { 'Sim, priorizo minha saúde emocional': 4, 'Tenho interesse, mas o orçamento é apertado': 1 },
+      decisao: { 'Nada, eu decido sozinho(a)': 3, 'Precisaria conversar com meu cônjuge ou família': 1, 'Apenas a questão financeira': 0 }
+    },
+    forcaC: ['Não, busco apenas atendimento gratuito ou social', 'Não pretendo continuar, quero apenas a sessão gratuita'],
+    faixas: { A: 9, B: 5 }   // máximo 12 pontos: A = 9+, B = 5 a 8, C = até 4
+  },
+
+  /* Leads C vão para a agenda restrita (até 2 agendamentos por semana) e veem a lista de espera */
+  calLinkC: 'institutoascendere/avaliacao-agenda',
+  listaEsperaWhatsapp: '+55 11 97058-5755'
 };
 
 /* ---------- VÍDEO DE COMPROMISSO ----------
@@ -43,10 +74,10 @@ window.ASCENDERE_CONFIG = {
    percentual: quanto do vídeo a pessoa precisa assistir para liberar o botão.
    vertical: true = gravado em pé (9:16); false = deitado (16:9). */
 window.HP_VIDEO = {
-  youtubeId: '',
+  youtubeId: 'd08gFmaRxEo',
   percentual: 0.70,
   vertical: true,
-  duracao: '4 minutos'
+  duracao: ''
 };
 </script>
 
@@ -340,7 +371,7 @@ window.HP_VIDEO = {
   new IntersectionObserver(function (e) { videoOn = e[0].isIntersecting; up(); }, { threshold: 0.01 }).observe(document.getElementById('video'));
 })();
 </script>
-<script src="https://institutoascendere.com.br/hipnoterapia_agenda/assets/js/main.js?v=20261209" defer></script>
-<script src="https://institutoascendere.com.br/hipnoterapia_agenda/assets/js/quiz.js?v=20261209" defer></script>
+<script src="https://institutoascendere.com.br/hipnoterapia_agenda/assets/js/main.js?v=20261209b" defer></script>
+<script src="https://institutoascendere.com.br/hipnoterapia_agenda/assets/js/quiz.js?v=20261209b" defer></script>
 </body>
 </html>
